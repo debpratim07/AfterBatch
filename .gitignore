@@ -81,3 +81,9 @@ storageState.json
 AFTERBATCH_SUBMISSION.md
 AfterBatch-evidence/
 AfterBatch-Final-Prompt.txt
+
+# Local tool and test artifacts
+playwright/.auth/
+blob-report/
+*.swp
+*.swo
