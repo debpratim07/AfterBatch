@@ -1,0 +1,1286 @@
+/* AfterBatch — ratio, rhythm and responsive surfaces */
+:root {
+  --phi: 1.618;
+  --h1: clamp(30px, 3.08vw, 42px);
+  --h2: clamp(21px, 1.91vw, 26px);
+  --h3: 16px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --panel: #171926;
+  --halo: #b89cff;
+}
+body {
+  background:
+    radial-gradient(ellipse 75% 520px at 47% 0, #22194266, transparent), #090a10;
+}
+main.wrap h1 {
+  font-size: var(--h1);
+  line-height: 1.12;
+}
+main.wrap h2,
+.inspector h2,
+dialog h2 {
+  font-size: var(--h2);
+  line-height: 1.22;
+}
+main.wrap h3,
+.inspector h3,
+dialog h3 {
+  font-size: var(--h3);
+}
+button,
+.navBand a {
+  transition-duration: 0.14s;
+}
+button:enabled:active {
+  scale: 0.985;
+}
+button > svg:last-child,
+.cta svg {
+  transition: translate 0.15s;
+}
+button:hover > .lucide-arrow-right,
+.inspectTask:hover .cta svg,
+.cta:hover svg {
+  translate: 2px;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid #d5c7ff;
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: 0 0 0 4px #8862fb23;
+}
+.person em,
+.micro,
+.ownership {
+  font-size: 12px;
+}
+.navBand a[aria-current] {
+  background: linear-gradient(95deg, #8967f440, #9d73ff13);
+  animation: navSelect 0.2s ease;
+}
+@keyframes navSelect {
+  from {
+    background-position: 16px;
+    opacity: 0.65;
+  }
+}
+.navBand a[aria-current] svg {
+  color: #d3bcff;
+}
+.overview .title {
+  gap: var(--s4);
+}
+.overview .title .sub {
+  font-size: clamp(14px, 1.12vw, 16px);
+}
+.desk,
+.splitView {
+  display: grid;
+  grid-template-columns: minmax(0, 1.618fr) minmax(375px, 1fr);
+  gap: clamp(16px, 1.6vw, 32px);
+  align-items: start;
+}
+.workspace .list h2 {
+  font-size: clamp(19px, 1.62vw, 24px);
+}
+.workspace .list > .line {
+  padding-block: var(--s3);
+}
+.list,
+.inspector,
+.library,
+.sidePanel,
+.milestones {
+  background: linear-gradient(138deg, #171926, #12141e 78%);
+  border-color: #ffffff19;
+  box-shadow:
+    0 6px 28px #0002,
+    inset 0 1px #ffffff03;
+}
+.inspector {
+  animation: arrive 0.26s ease-out;
+  min-width: 0;
+  border-color: #ab94ff36;
+}
+.inspector > .line .muted,
+.micro {
+  color: #bdb7cd;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.inspector > .sub {
+  margin-top: 7px;
+}
+.inspector .lesson {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  margin-block: var(--s4);
+  line-height: 1.47;
+  font-size: 14px;
+}
+.lesson strong {
+  font-size: 13px;
+  color: #d9cdfd;
+}
+.lesson span {
+  grid-column: 2;
+}
+.blocker small {
+  line-height: 1.35;
+}
+.inspector .state {
+  font-size: 13px;
+}
+.inspectTask {
+  min-height: 108px;
+}
+.summary strong {
+  font-size: clamp(16px, 1.25vw, 20px);
+}
+.stamp {
+  transition: transform 0.22s;
+}
+.row:hover .stamp {
+  transform: translateY(-2px);
+}
+@media (min-width: 921px) {
+  .list .row.active {
+    background: linear-gradient(100deg, #805ad73b, #7055c719);
+  }
+  .active .stamp {
+    color: #e4d8ff;
+    background: #6543a963;
+    border-color: #ac88ff5c;
+  }
+  .active .summary strong {
+    color: white;
+  }
+  .active .summary strong:after {
+    content: "";
+    display: inline-block;
+    margin-left: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 100%;
+    vertical-align: middle;
+    background: #be9dff;
+  }
+  .detail {
+    position: sticky;
+    top: 12px;
+  }
+  .workspace .title {
+    margin-bottom: clamp(16px, 1.45vw, 26px);
+  }
+}
+.recent {
+  margin-top: var(--s5);
+  padding: 0 6px;
+}
+.recent .line h3 {
+  margin: 0;
+}
+.recent .line {
+  margin-bottom: 4px;
+}
+.recent .event {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.recent .event time {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 12px;
+}
+.recent .portrait {
+  width: 30px;
+  height: 30px;
+}
+.breadcrumbs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--dim);
+  font-size: 13px;
+  margin: 0 0 8px;
+  flex-wrap: wrap;
+}
+.breadcrumbs b {
+  font-weight: 500;
+  color: #ded8ef;
+}
+.breadcrumbs a {
+  color: var(--blue);
+  text-decoration: none;
+  padding-block: 6px;
+}
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+.crumb {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.crumb .trail {
+  max-width: 56%;
+  overflow-wrap: anywhere;
+}
+.crumb .jobs {
+  margin-left: auto;
+}
+.signed .poster {
+  outline-offset: 4px;
+}
+.prints article {
+  position: relative;
+}
+.prints .approved,
+.prints .alternative {
+  font-size: 13px;
+}
+.signed .caption b,
+.approved {
+  color: var(--green);
+}
+@media (max-width: 1200px) and (min-width: 921px) {
+  .desk,
+  .splitView {
+    grid-template-columns: minmax(0, 1.14fr) minmax(305px, 1fr);
+  }
+  .inspector h2 {
+    font-size: 21px;
+  }
+  .workspace .title .sub {
+    max-width: 350px;
+  }
+  .summary strong {
+    font-size: 15px;
+  }
+  .inspectTask {
+    gap: 9px;
+  }
+  .cta {
+    font-size: 13px;
+  }
+  .stamp {
+    width: 33px;
+  }
+  .inspector > .line {
+    gap: 7px;
+  }
+}
+@media (max-height: 820px) and (min-width: 921px) {
+  .workspace .title {
+    margin-bottom: 14px;
+  }
+  .inspector .lesson {
+    margin-block: 8px;
+  }
+  .desk {
+    gap: 18px;
+  }
+  .inspector h2 {
+    font-size: 23px;
+  }
+  .inspector .sub {
+    margin-top: 4px;
+  }
+  .inspector .line {
+    min-height: 32px;
+  }
+  .inspector .icon {
+    min-height: 32px;
+  }
+  .inspector .blocker {
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+  .workspace .list > .line {
+    padding-block: 9px;
+  }
+  .bridge {
+    height: 105px;
+  }
+}
+@media (max-width: 920px) {
+  .desk,
+  .splitView {
+    display: block;
+  }
+  .recent {
+    margin-top: 16px;
+  }
+  .drill .recent {
+    display: none;
+  }
+  .title .primary {
+    min-height: 44px;
+  }
+  .navBand a,
+  .person,
+  .mobileDev,
+  .icon {
+    min-height: 44px;
+  }
+  .mobileDev {
+    margin-block: -3px;
+  }
+  .detail h2 {
+    font-size: 23px;
+  }
+  .crumb .trail {
+    max-width: 44%;
+  }
+  .lead small,
+  .filters select,
+  .approved,
+  .alternative,
+  .matrix thead th,
+  .status,
+  .ownership {
+    font-size: 12px;
+  }
+  .workspace .title .sub {
+    font-size: 14px;
+  }
+  .inspector .sub {
+    font-size: 14px;
+  }
+  .inspector .lesson {
+    font-size: 15px;
+  }
+  .row .summary strong {
+    font-size: 15px;
+  }
+  .row .inspectTask {
+    min-height: 88px;
+  }
+  .list > .line .link {
+    min-height: 44px;
+  }
+}
+@media (max-width: 600px) {
+  .workspace .list h2 {
+    font-size: 18px;
+  }
+  .workspace .list > .line {
+    padding-block: 3px;
+  }
+  .workspace .overview .title {
+    gap: 10px;
+  }
+  .title .primary {
+    font-size: 14px;
+  }
+  .row .summary strong,
+  .row .summary small {
+    padding-right: 64px;
+  }
+  .inspectTask .stamp {
+    width: 32px;
+    height: 32px;
+  }
+  .cta {
+    font-size: 12px;
+  }
+  .row .inspectTask {
+    padding-block: 11px;
+  }
+  .overview .title .sub {
+    text-wrap: pretty;
+  }
+  .prints .approved,
+  .prints .alternative {
+    font-size: 12px;
+  }
+  .crumb .trail {
+    display: none;
+  }
+  .caption button.icon {
+    width: 35px;
+  }
+  .heading .actions {
+    max-width: 100%;
+  }
+  .mobileDev {
+    font-size: 12px;
+  }
+  .navBand a {
+    min-height: 44px;
+  }
+  .breadcrumbMobile {
+    display: none;
+  }
+  .workspace h1 {
+    font-size: 28px;
+  }
+  .title .primary {
+    max-width: 100%;
+  }
+}
+
+.primaryColumn,
+.sidePanel,
+.splitView > * {
+  min-width: 0;
+}
+.strip,
+.applied,
+.identity,
+.confirmLine,
+.compareAccess,
+.strip span {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.strip {
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  padding-bottom: 20px;
+  font-size: 14px;
+  color: #d7d5eb;
+}
+.strip svg,
+.eventBtn > svg:last-child,
+.milestone svg:first-child {
+  color: var(--blue);
+}
+.applied {
+  margin-bottom: var(--s3);
+  font-size: 14px;
+  color: var(--dim);
+}
+.sidePanel {
+  padding: var(--s5);
+  position: sticky;
+  top: 16px;
+}
+.sidePanel .micro {
+  margin-bottom: 7px;
+}
+.sidePanel pre {
+  max-height: 350px;
+  overflow: auto;
+}
+.sidePanel .rule {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.sidePanel > div {
+  animation: arrive 0.23s ease;
+}
+.sidePanel .breadcrumbs {
+  margin-bottom: 18px;
+}
+.sidePanel .identity {
+  margin: 16px 0;
+  gap: 14px;
+  font-weight: 650;
+}
+.identity .portrait {
+  width: 46px;
+  height: 46px;
+}
+.milestone {
+  width: 100%;
+  justify-content: start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+  gap: 12px;
+  font-size: 15px;
+}
+.milestone svg:last-child {
+  margin-left: auto;
+}
+.miniPrints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 16px;
+}
+.miniPrints button {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+  padding: 0;
+}
+.miniPrints button > span:last-child {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.miniPrints .thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+  border-radius: 5px;
+  background: #0d0e17;
+  transition: transform 0.18s;
+}
+.miniPrints button:hover .thumb {
+  transform: translateY(-3px);
+}
+.miniPrints .good {
+  color: var(--green);
+}
+.splitView .vault button {
+  gap: 13px;
+  min-height: 78px;
+}
+.splitView .vault button > span:nth-child(2) {
+  flex: 1.35;
+}
+.splitView .ownership {
+  width: auto;
+  min-width: 60px;
+  text-align: right;
+}
+.splitView .vault button > svg.lock {
+  color: var(--amber);
+}
+.journalHead {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.journalHead select {
+  margin: 0;
+  width: 145px;
+  font-size: 14px;
+}
+.library .journalHead h2 {
+  font-size: 21px;
+}
+.eventList {
+  position: relative;
+  isolation: isolate;
+}
+.eventList .thread {
+  position: absolute;
+  height: calc(100% - 116px);
+  left: 37px;
+  width: 10px;
+  top: 80px;
+  color: #4e436d;
+  z-index: -1;
+}
+.eventList h3 {
+  position: relative;
+  margin: 0;
+  padding: 17px 24px 10px;
+  font-size: 13px !important;
+  color: #b9b6ca;
+  background: var(--surface);
+}
+.eventList .eventBtn {
+  display: flex;
+  gap: 15px;
+  border: 0;
+  min-height: 78px;
+  padding: 14px 24px;
+  justify-content: flex-start;
+}
+.eventList .eventBtn[aria-pressed="true"] {
+  background: #a67dff14;
+}
+.eventList .eventBtn span {
+  flex: 1;
+  font-weight: 450;
+}
+.eventList .portrait {
+  box-shadow: 0 0 0 4px var(--surface);
+}
+.eventBtn small {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.quiet {
+  text-align: center;
+  padding: clamp(28px, 4vw, 72px) 20px;
+}
+.quiet p {
+  font-size: 15px;
+  color: var(--dim);
+  max-width: 380px;
+  margin: 10px auto 20px;
+}
+.library .quiet button {
+  width: fit-content;
+  margin: auto;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 10px 16px;
+  border: 1px solid #59457e;
+  border-radius: 10px;
+  color: #e0d5ff;
+}
+.quiet h3 {
+  font-size: 21px !important;
+  margin: 12px 0;
+}
+.scene {
+  width: clamp(160px, 18vw, 280px);
+  height: auto;
+  color: var(--blue);
+  stroke-width: 1;
+}
+.scene:is(.denied, .private, .conflict) {
+  color: var(--amber);
+}
+.scene:is(.complete, .shared, .rehearsed) {
+  color: var(--green);
+}
+.scene:is(.fault, .expired, .offline) {
+  color: #ff9fb0;
+}
+.scene .trace,
+.threadIntro path {
+  stroke-dasharray: 1;
+  animation: trace 0.58s ease;
+}
+.scene .seal {
+  transform-origin: 32px -22px;
+  animation: seal 0.42s ease;
+}
+.scene.lost .leaves {
+  transform: translate(-16px, -4px) rotate(-12deg);
+}
+.scene.fault .leaves > g:first-child path {
+  animation: split 0.6s ease both;
+}
+.scene.expired .trace {
+  opacity: 0.45;
+}
+.scene.offline .trace {
+  animation: fade 0.32s ease 2 alternate;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes seal {
+  from {
+    transform: translateY(-9px) scale(0.84);
+    opacity: 0.2;
+  }
+}
+@keyframes split {
+  from {
+    transform: translate(-25px, 9px);
+  }
+  to {
+    transform: translate(-9px, 5px);
+  }
+}
+.success .scene,
+.proof .scene {
+  width: 71px;
+}
+.proof .scene {
+  float: right;
+  margin-top: -10px;
+}
+.proof pre {
+  clear: both;
+}
+.success {
+  animation: arrive 0.22s ease;
+}
+.recovery {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  margin-block: 16px;
+  padding: 16px;
+  color: var(--ink);
+  background: #1b1928;
+  border: 1px solid #493756;
+  border-radius: 14px;
+  animation: arrive 0.21s ease;
+}
+.recovery strong {
+  font:
+    740 18px "Manrope Variable",
+    sans-serif;
+}
+.recovery p {
+  margin: 6px 0 12px;
+  color: #c5c4d5;
+  font-size: 14px;
+}
+.recovery .scene {
+  width: clamp(72px, 9vw, 160px);
+  flex-shrink: 0;
+}
+.inspector .recovery,
+.inside .recovery {
+  display: block;
+}
+.inspector .recovery .scene,
+.inside .recovery .scene {
+  width: 90px;
+  display: block;
+  margin-bottom: 5px;
+}
+.loading,
+.missing {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 76dvh;
+  margin: 0;
+}
+.loading .logo {
+  justify-content: center;
+}
+.loading .recovery,
+.missing .recovery {
+  align-items: center;
+  flex-direction: column;
+  max-width: min(90vw, 490px);
+  text-align: center;
+  padding: 32px;
+  box-shadow: 0 24px 100px #0004;
+}
+.loading .recovery strong,
+.missing .recovery strong {
+  font-size: var(--h2);
+}
+.loading .recovery .scene,
+.missing .recovery .scene {
+  width: 195px;
+}
+.loading .recovery button,
+.missing .recovery button {
+  margin: auto;
+}
+.compareAccess {
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.compareAccess strong {
+  display: block;
+  font-size: 16px;
+  margin: 4px 0 7px;
+}
+.meter {
+  background: #533d29;
+  border-radius: 4px;
+  height: 5px;
+  overflow: hidden;
+}
+.meter i {
+  height: 100%;
+  display: block;
+  background: var(--green);
+  transform-origin: left;
+  animation: expand 0.53s ease;
+}
+.compareAccess > div:first-child i {
+  background: #ab86ff;
+}
+@keyframes expand {
+  from {
+    transform: scaleX(0.12);
+  }
+}
+.inside .breadcrumbs {
+  margin: 0;
+}
+.breadcrumbs button {
+  min-height: 28px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--blue);
+}
+.inside .breadcrumbs button:hover,
+.breadcrumbs a:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+.graduation .inside {
+  padding: 18px 22px;
+}
+.graduation .inside > h3 {
+  margin-top: 12px;
+}
+.graduation .previewRow {
+  padding-block: 10px;
+}
+.graduation .simulation .bridge {
+  height: 88px;
+}
+.graduation .inside > .line {
+  padding-bottom: 8px;
+}
+.graduation .inside .preview.full {
+  margin-block: 10px;
+}
+.graduation .previewRow:focus-visible {
+  outline-offset: -2px;
+}
+.arrival {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: curtainFade 0.72s both;
+  isolation: isolate;
+}
+.arrival > span {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: linear-gradient(100deg, #090a10 30%, #19152c);
+  animation: openFold 0.4s 0.23s cubic-bezier(0.24, 0.8, 0.3, 1) both;
+}
+.arrival > span:nth-child(2) {
+  inset: 0 0 0 50%;
+  background: linear-gradient(260deg, #090a10 30%, #19152c);
+  animation-name: openRight;
+}
+.arrival .threadIntro {
+  position: absolute;
+  width: min(80vw, 700px);
+  height: 100px;
+  opacity: 0.45;
+}
+.arrival svg:last-child {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  animation: riseMark 0.62s ease both;
+}
+.arrival svg:last-child path:first-child {
+  animation: fold 0.55s ease both;
+}
+.arrival svg:last-child path:last-child {
+  animation: fold 0.58s ease reverse both;
+}
+#root:has(.arrival) header {
+  animation: arrive 0.32s 0.2s backwards;
+}
+#root:has(.arrival) main h1 {
+  animation: arrive 0.34s 0.26s backwards;
+}
+#root:has(.arrival) .desk {
+  animation: arrive 0.35s 0.32s backwards;
+}
+#root:focus-within .arrival {
+  display: none;
+}
+@keyframes curtainFade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes openFold {
+  to {
+    transform: translateX(-101%);
+  }
+}
+@keyframes openRight {
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes riseMark {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  35%,
+  55% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+@keyframes fold {
+  0% {
+    transform: translateY(-12px);
+  }
+  40%,
+  62% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-10px);
+  }
+}
+.bridge .packet {
+  opacity: 0;
+}
+.bridge .sheet path {
+  transition:
+    fill 0.4s,
+    stroke 0.4s;
+}
+.bridge:is(.linked, .complete) .wire {
+  stroke: #61e5b3;
+}
+.bridge.complete .sheet path {
+  fill: #317860;
+  stroke: #7dedcf;
+}
+.bridge.released .sheet:last-of-type path,
+.bridge.released .flight path:first-child {
+  fill: #74e4cb;
+}
+.bridge:is(.delivered, .released) .packet {
+  animation: sendDot 0.62s cubic-bezier(0.3, 0.1, 0.6, 1);
+}
+.bridge.delivered .flight {
+  animation: sendPaper 0.6s ease;
+}
+.bridge.released .wire {
+  animation: reconnect 0.6s ease;
+}
+.transferEnd {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #90efc8;
+  background: #10382f;
+  padding: 4px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+@keyframes sendPaper {
+  0% {
+    transform: none;
+  }
+  60% {
+    transform: translate(130px, 0);
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes sendDot {
+  20%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(462px);
+    opacity: 0;
+  }
+}
+@keyframes reconnect {
+  50% {
+    stroke: #72e0c9;
+    stroke-width: 3;
+  }
+}
+@media (max-width: 1250px) {
+  .splitView .vault .snippet {
+    display: none;
+  }
+  .collection {
+    padding: 18px;
+  }
+  .miniPrints {
+    gap: 10px;
+  }
+  .miniPrints small {
+    font-size: 12px;
+  }
+  .strip {
+    font-size: 13px;
+  }
+  .splitView .vault button {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 920px) {
+  .splitView .sidePanel {
+    position: static;
+    margin-top: 16px;
+  }
+  .collection .miniPrints {
+    max-width: 420px;
+  }
+  .drill .primaryColumn {
+    display: none;
+  }
+  .journalHead {
+    padding: 12px 18px;
+  }
+  .sidePanel {
+    padding: 20px;
+  }
+  .recovery {
+    align-items: start;
+  }
+  .quiet {
+    padding: 22px 14px;
+  }
+  .strip {
+    gap: 10px 18px;
+    padding-bottom: 14px;
+  }
+  .breadcrumbs button {
+    min-height: 32px !important;
+  }
+}
+@media (max-width: 600px) {
+  .strip {
+    gap: 8px 12px;
+    font-size: 12px;
+  }
+  .strip span {
+    gap: 5px;
+  }
+  .strip svg {
+    width: 14px;
+    height: 14px;
+  }
+  .splitView .vault button {
+    padding: 11px;
+    gap: 9px;
+    min-height: 66px;
+  }
+  .splitView .ownership {
+    min-width: auto;
+  }
+  .eventList .eventBtn {
+    padding: 12px 14px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .eventList h3 {
+    padding-left: 14px;
+  }
+  .eventList .thread {
+    left: 27px;
+  }
+  .library .journalHead h2 {
+    font-size: 19px;
+  }
+  .recovery {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .recovery .scene {
+    width: 95px;
+  }
+  .compareAccess {
+    gap: 7px;
+  }
+  .compareAccess small {
+    font-size: 12px;
+  }
+  .compareAccess strong {
+    font-size: 14px;
+  }
+  .graduation .inside {
+    padding: 14px;
+  }
+  .arrival svg:last-child {
+    width: 55px;
+    height: 55px;
+  }
+  .empty .scene {
+    width: 160px;
+  }
+  .proof .scene {
+    width: 55px;
+  }
+  .micro {
+    font-size: 12px;
+  }
+  .recent .event {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrival {
+    display: none;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.miniPrints span.thumb {
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  font-size: 13px;
+}
+.milestone svg.pendingLock {
+  color: var(--amber);
+}
+.milestone svg.achieved {
+  color: var(--green);
+}
+@media (min-width: 921px) and (max-height: 820px) {
+  .inspector {
+    padding-bottom: 12px;
+  }
+  .inspector .lesson {
+    font-size: 14px;
+  }
+  .inspector .primary.full {
+    margin-top: 8px;
+  }
+}
+@media (min-width: 921px) and (max-width: 1190px) {
+  .overview .bridge .portrait {
+    width: 40px;
+    height: 40px;
+  }
+  .person {
+    gap: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .graduation .previewRow {
+    padding-block: 8px;
+  }
+  .graduation .inside .report {
+    margin-block: 6px;
+  }
+  .graduation .simulation .bridge {
+    height: 78px;
+  }
+}
+.blocker .scene {
+  width: 64px;
+  height: 36px;
+  flex: none;
+}
+.graduation .simulation .portrait {
+  height: 36px;
+  width: 36px;
+}
+.recovery {
+  scroll-margin-block: 12px;
+}
+.recovery button {
+  min-height: 44px;
+}
+.scene.lost .leaves {
+  animation: driftAway 0.62s ease-out;
+}
+.scene.offline .signal path {
+  animation: signalPulse 0.56s ease-out both;
+}
+.scene.offline .signal path:nth-child(2) {
+  animation-delay: 60ms;
+}
+.scene.offline .signal path:last-child {
+  animation-delay: 110ms;
+}
+.scene.expired .trace {
+  animation: breakLine 0.62s ease-out;
+}
+@keyframes breakLine {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  to {
+    opacity: 0.45;
+    stroke-dashoffset: 0.7;
+  }
+}
+@keyframes driftAway {
+  from {
+    transform: none;
+  }
+}
+@keyframes signalPulse {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+@media (min-width: 601px) and (max-height: 820px) {
+  .graduation .inside {
+    padding-block: 12px;
+  }
+  .graduation .previewRow {
+    padding-block: 7px;
+  }
+  .graduation .previewRow small {
+    margin-top: 2px;
+  }
+  .graduation .compareAccess {
+    margin-top: 8px;
+  }
+  .graduation .inside > h3 {
+    margin-top: 8px;
+  }
+  .graduation .inside .preview.full {
+    margin-bottom: 0;
+  }
+  .graduation .simulation .bridge {
+    height: 80px;
+  }
+}
+@media (max-width: 430px) {
+  .loading .recovery,
+  .missing .recovery {
+    padding: 24px 16px;
+  }
+  .graduation .previewRow small {
+    margin-top: 3px;
+  }
+}
