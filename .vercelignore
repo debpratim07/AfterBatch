@@ -39,3 +39,8 @@ credentials*
 .vscode/
 .idea/
 preparation/
+
+# Documentation and local-only development artifacts
+docs/
+coverage/
+*.tsbuildinfo

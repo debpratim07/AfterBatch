@@ -1,0 +1,7 @@
+# Scope and attribution
+
+This is a fictional demo. The named approval is a simulated committee record, without a cryptographic signature. Two fixed posters, one designated successor and small database files keep the example bounded. There are no arbitrary uploads, real user accounts, messages, external bookings, payments or printer integrations. Expiry blocks reads but does not erase records. Schedule retention cleanup separately before wider use. The demo serializes work per evaluator and has no built-in public traffic throttling.
+
+The team selected the product and supplied the brief. OpenAI Codex assisted with implementation, the original programmatic poster illustrations, the SVG transfer and recovery artwork, the responsive workspace redesign, design review, tests and documentation. The team should review the work before submission. No starter template was used. Both [v2](../artwork/v2.png) and [v3](../artwork/v3.png) were created for this entry with [the renderer](../artwork/render.mjs). The included PNGs are the reference editions. Rendering again can vary with installed fonts.
+
+Runtime dependencies are React and React DOM, pg and fflate (MIT), Lucide React (ISC), DM Sans and Manrope via Fontsource (OFL-1.1). Development uses PGlite, Playwright Test and TypeScript (Apache-2.0), Vite, tsx, Prettier, type definitions and @napi-rs/canvas (MIT). See [third-party notices](../THIRD_PARTY_NOTICES.md) and [the lockfile](../package-lock.json) for versions and licensing.
