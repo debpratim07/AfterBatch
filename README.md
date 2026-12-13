@@ -6,6 +6,8 @@ AfterBatch is a handover vault that helps outgoing and incoming student leaders 
 
 > AWS CodeQuest · Track 7 — Handover Vault
 
+**[Live demo → afterbatch.vercel.app](https://afterbatch.vercel.app)** · [Try the handover walkthrough](docs/demo.md)
+
 ## What it does
 
 - **Handover:** Preview what a successor retains after graduation and identify blocked responsibilities.
@@ -15,7 +17,11 @@ AfterBatch is a handover vault that helps outgoing and incoming student leaders 
 
 The fictional Ink & Tide Design Society demonstrates sponsor follow-up, workshop venue booking and a festival poster reprint. Mira is the outgoing lead; Dev is the incoming lead.
 
-## Quick start
+## Try AfterBatch
+
+Open the [hosted demo](https://afterbatch.vercel.app). Use fictional details only, and allow pop-ups to open the incoming leader's tab.
+
+### Run locally
 
 Requires Node.js 22.13 or later and npm. No cloud credentials are needed for local development.
 
@@ -34,11 +40,13 @@ flowchart LR
   D[Incoming lead] --> UI
   UI --> API[Node.js transfer API]
   API --> R[Access and revision rules]
-  R --> DB[(PostgreSQL / PGlite)]
+  R --> DB[(Neon PostgreSQL / local PGlite)]
   R --> E[Acceptance and rehearsal evidence]
 ```
 
-**Actual stack:** TypeScript, React, Vite, Node.js, PostgreSQL (embedded PGlite locally), Lucide and fflate.
+**Stack:** TypeScript, React, Vite, Node.js, PostgreSQL (embedded PGlite locally), Lucide and fflate.
+
+**Hosting:** Vercel frontend and Node.js API, with a dedicated Neon PostgreSQL database.
 
 | Path | Purpose |
 | --- | --- |
@@ -64,9 +72,9 @@ See [architecture and verification](docs/architecture.md) for browser test setup
 
 ## Project status
 
-AWS integration was unsuccessful due to account restrictions. Following mentor guidance, the team chose an alternative stack. **No AWS service is live in this build.** The original submission recorded a working local build; Vercel and a dedicated Neon database were proposed deployment targets, not verified live services.
+AWS integration was unsuccessful due to account restrictions. Following mentor guidance, the team chose an alternative stack. **No AWS service is live in this build.** The alternative deployment is available at [afterbatch.vercel.app](https://afterbatch.vercel.app). On 13 December 2026, Vercel reported the production deployment READY, the database schema was verified, and the hosted HTML returned HTTP 200. Full hosted handover and browser testing remain pending.
 
-This is a bounded fictional demo, not a production system for real society data. Public deployment requires traffic limits, retention cleanup and live verification.
+This is a bounded fictional demo, not a production system for real society data. The transfer API has an IP-based rate limit. Retention cleanup and full hosted functional verification remain outstanding.
 
 ## Documentation
 

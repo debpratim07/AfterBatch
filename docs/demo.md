@@ -1,5 +1,7 @@
 # Demo walkthrough
 
+Open the [hosted demo](https://afterbatch.vercel.app) or run AfterBatch locally using the instructions below. Use fictional information only. Full hosted walkthrough verification is pending.
+
 ## Run locally
 
 Use Node.js 22.13 or later and npm. Development was tested on Windows with Node 26.15. Start from the repository root. A normal first dependency install needs registry access. Local startup needs no credentials or cloud services.
